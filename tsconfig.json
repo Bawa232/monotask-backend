@@ -19,6 +19,7 @@
     "noUnusedParameters": true,
 
     "allowImportingTsExtensions": true,
+    "noEmit": true,
     "rewriteRelativeImportExtensions": true,
 
     // Recommended Options
