@@ -11,21 +11,6 @@
 - Todo Timers = Z
 - Todo Export/Import = Z
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <!-- - Todo Bulk actions -->
 <!-- - Todo Reminders -->
 <!-- - Collaboration Features =  -->
