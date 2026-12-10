@@ -1,14 +1,19 @@
-import 'dotenv/config';
+import "dotenv/config";
 import express from "express";
-import {router} from "./routes/index.ts";
-
+import type { Request, Response, NextFunction } from "express";
+import { router } from "./routes/index.ts";
 
 const app = express();
 app.use(express.json());
 
-app.use('/api', router);
+app.use("/api", router);
 
+// Catches errors thrown in routes (e.g. database down) so the server doesn't crash.
+app.use((err: unknown, _req: Request, res: Response, _next: NextFunction) => {
+  console.error(err);
+  res.status(500).json({ error: "Internal server error" });
+});
 
 app.listen(3000, () => {
-    console.log('Listening on port 3000');
+    console.log("Listening on port 3000");
 });
