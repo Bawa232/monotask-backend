@@ -1,4 +1,4 @@
-import { Router, type Request } from "express";
+import { Router } from "express";
 
 const uploadrouter = Router();
 

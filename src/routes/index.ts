@@ -6,8 +6,8 @@ import { scopeMiddleware } from "../middleware/scopeMiddleware.ts";
 import { authRouter } from "./authRoutes.ts";
 import { todoActionsRouter } from "./todoActionsRoutes.ts";
 import { todoDependenciesRouter } from "./todoDependenciesRoutes.ts";
-import exportImportRouter from "./routes/exportImportRoute.ts";
-import timerRouter from "./routes/timerRoute.ts";
+import exportImportRouter from "./exportImportRoute.ts";
+import timerRouter from "./timerRoute.ts";
 
 
 export const router = express.Router();
