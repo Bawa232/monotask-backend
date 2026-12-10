@@ -1,12 +1,14 @@
 import express from "express";
 import { todoRouter } from "./todo.routes.ts";
 import { listRouter } from "./list.routes.ts";
-
 import { authMiddleware } from "../middleware/authMiddleware.ts";
 import { scopeMiddleware } from "../middleware/scopeMiddleware.ts";
 import { authRouter } from "./authRoutes.ts";
 import { todoActionsRouter } from "./todoActionsRoutes.ts";
 import { todoDependenciesRouter } from "./todoDependenciesRoutes.ts";
+import exportImportRouter from "./routes/exportImportRoute.ts";
+import timerRouter from "./routes/timerRoute.ts";
+
 
 export const router = express.Router();
 
@@ -35,6 +37,10 @@ router.use("/todos", todoDependenciesRouter);
 router.use("/todos", todoRouter);
 // List routes
 router.use("/lists", listRouter);
+
+router.use("/todos", exportImportRouter);
+router.use("/todos", timerRouter);
+
 
 // Todo, list, subtask and other routes get mounted here, e.g.
 // router.use("/todos", todoRouter);
