@@ -2,7 +2,6 @@ import express from "express";
 import { todoRouter } from "./todo.routes.ts";
 import { listRouter } from "./list.routes.ts";
 
-import express from "express";
 import { authMiddleware } from "../middleware/authMiddleware.ts";
 import { scopeMiddleware } from "../middleware/scopeMiddleware.ts";
 import { authRouter } from "./authRoutes.ts";
