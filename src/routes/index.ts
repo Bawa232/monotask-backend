@@ -1,18 +1,46 @@
 import express from "express";
-import uploadrouter from "./uploaddoc.ts"
-import exportImportRouter from "./exportImportRoute.ts";
-import timerRouter from "./timerRoute.ts";
+import { todoRouter } from "./todo.routes.ts";
+import { listRouter } from "./list.routes.ts";
+import { authMiddleware } from "../middleware/authMiddleware.ts";
+import { scopeMiddleware } from "../middleware/scopeMiddleware.ts";
+import { authRouter } from "./authRoutes.ts";
+import { todoActionsRouter } from "./todoActionsRoutes.ts";
+import { todoDependenciesRouter } from "./todoDependenciesRoutes.ts";
+import exportImportRouter from "./routes/exportImportRoute.ts";
+import timerRouter from "./routes/timerRoute.ts";
 
 
-// export const router = express.Router();
+export const router = express.Router();
 
-// import uploadrouter from "./uploaddoc.ts"
+router.get("/health", (req, res) => {
+    return res.json({
+        ok: true
+    })
+});
+
+router.use("/auth", authRouter);
+
+// ---- Everything below requires a logged-in user ----
+// authMiddleware checks the token, scopeMiddleware attaches req.scope.
+router.use(authMiddleware, scopeMiddleware);
+
+router.get("/protected", (req, res) => {
+  res.json({ message: "Authenticated!", user: req.user, scope: req.scope });
+});
 
 
-// import exportImportRouter from "./exportImportRoute.ts";
-// import timerRouter from "./timerRoute.ts";
-// import { index } from "drizzle-orm/sqlite-core/indexes";
+router.use("/todos", todoActionsRouter);
+router.use("/todos", todoDependenciesRouter);
 
-// app.use("/api/todos", exportImportRouter);
-// app.use("/api/todos", timerRouter);
 
+// Todo routes
+router.use("/todos", todoRouter);
+// List routes
+router.use("/lists", listRouter);
+
+router.use("/todos", exportImportRouter);
+router.use("/todos", timerRouter);
+
+
+// Todo, list, subtask and other routes get mounted here, e.g.
+// router.use("/todos", todoRouter);
