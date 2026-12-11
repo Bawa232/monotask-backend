@@ -3,7 +3,7 @@ import express from "express";
 import type { Request, Response, NextFunction } from "express";
 import { router } from "./routes/index.ts";
 
-const app = express();
+export const app = express();
 app.use(express.json());
 
 app.use("/api", router);
