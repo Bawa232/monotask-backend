@@ -17,28 +17,28 @@ timerRouter.post("/:id/timer/start", (req, res) => {
 });
 
 // POST /api/todos/:id/timer/stop
-timerRouter.post("/:id/timer/stop", (req, res) => {
+timerRouter.post("/:id/timer/stop", (_req, res) => {
     res.status(200).json({
         message: "Timer stopped successfully"
     });
 });
 
 // GET /api/todos/:id/time-entries
-timerRouter.get("/:id/time-entries", (req, res) => {
+timerRouter.get("/:id/time-entries", (_req, res) => {
     res.status(200).json({
         message: "Time entries retrieved successfully"
     });
 });
 
 // POST /api/todos/:id/time-entries
-timerRouter.post("/:id/time-entries", (req, res) => {
+timerRouter.post("/:id/time-entries", (_req, res) => {
     res.status(200).json({
         message: "Time entry created successfully"
     });
 });
 
 // DELETE /api/todos/:id/time-entries/:entryId
-timerRouter.delete("/:id/time-entries/:entryId", (req, res) => {
+timerRouter.delete("/:id/time-entries/:entryId", (_req, res) => {
     res.status(200).json({
         message: "Time entry deleted successfully"
     });
