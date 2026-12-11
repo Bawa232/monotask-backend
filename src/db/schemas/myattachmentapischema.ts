@@ -1,18 +1,18 @@
-//import { pgTable, serial, text } from "drizzle-orm/pg-core";
-
-
 import {
     pgTable,
     serial,
     integer,
+    uuid,
     varchar,
     timestamp
 } from "drizzle-orm/pg-core";
 
+import { todos } from "./todos.ts";
+
 export const attachments = pgTable("attachments", {
     id: serial("id").primaryKey(),
 
-    todoId: integer("todo_id").notNull(),
+    todoId: uuid("todo_id").notNull().references(() => todos.id, { onDelete: "cascade" }),
 
     fileName: varchar("file_name", { length: 255 }).notNull(),
 
