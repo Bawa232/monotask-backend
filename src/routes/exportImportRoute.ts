@@ -99,7 +99,12 @@ exportImportRouter.get("/export", async (req, res, next) => {
 
     } catch (error) {
         next(error);
+        return
     }
+}, (req, res) => {
+    res.status(500).json({
+        error: "An unexpected error occurred during export."
+    });
 });
 
 
