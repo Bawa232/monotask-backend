@@ -8,7 +8,7 @@ import { todoActionsRouter } from "./todoActionsRoutes.ts";
 import { todoDependenciesRouter } from "./todoDependenciesRoutes.ts";
 import exportImportRouter from "./exportImportRoute.ts";
 import timerRouter from "./timerRoute.ts";
-
+import uploadRouter from "./uploaddoc.ts";
 
 export const router = express.Router();
 
@@ -41,6 +41,6 @@ router.use("/lists", listRouter);
 router.use("/todos", exportImportRouter);
 router.use("/todos", timerRouter);
 
-
+router.use("/todos", uploadRouter);
 // Todo, list, subtask and other routes get mounted here, e.g.
 // router.use("/todos", todoRouter);

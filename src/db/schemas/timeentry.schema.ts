@@ -5,8 +5,11 @@ import {
     integer,
     uuid,
     text,
-    timestamp
+    timestamp,
+    uuid
 } from "drizzle-orm/pg-core";
+
+import { todos } from "./todos.ts";
 
 export const timeEntries = pgTable("time_entries", {
     id: serial("id").primaryKey(),

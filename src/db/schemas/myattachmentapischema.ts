@@ -1,14 +1,14 @@
-//import { pgTable, serial, text } from "drizzle-orm/pg-core";
-import { todos } from "./todos.ts";
-
 import {
     pgTable,
     serial,
     integer,
     uuid,
     varchar,
-    timestamp
+    timestamp,
+    uuid
 } from "drizzle-orm/pg-core";
+
+import { todos } from "./todos.ts";
 
 export const attachments = pgTable("attachments", {
     id: serial("id").primaryKey(),
