@@ -4,6 +4,7 @@ import { randomUUID } from "crypto";
 import { mkdirSync } from "fs";
 import { unlink } from "fs/promises";
 import path from "path";
+import os from "os";
 import { and, eq } from "drizzle-orm";
 
 import { db } from "../db/index.ts";
