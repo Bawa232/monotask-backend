@@ -14,7 +14,7 @@ import { getScope } from "../middleware/scopeMiddleware.ts";
 const uploadRouter = Router();
 
 const uploadDirectory = path.join(
-    process.cwd(),
+    os.tmpdir(),
     "uploads",
     "attachments"
 );
